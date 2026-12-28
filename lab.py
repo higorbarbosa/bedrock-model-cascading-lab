@@ -117,3 +117,37 @@ elif cmd=='records':
     print(len(rows),'records |',sum(r['calls'] for r in rows),'model calls')
     for r in sorted(rows,key=lambda r:r['id'])[:10]:
         print(r['id'],r['mode'],r['threshold'],r['score'],r['final'],r['calls'])
+elif cmd=='serve':
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    if len(d.get('rows',[])) != 60:
+        sys.exit('Run the full benchmark first in this directory.')
+    host='127.0.0.1:8741'
+    class Local(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path!='/' or self.headers.get('Host')!=host:
+                return self.send_error(404)
+            self.send_response(200)
+            self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('X-Frame-Options','DENY')
+            self.end_headers()
+            self.wfile.write(pathlib.Path('parcelmind.html').read_bytes())
+
+        def do_POST(self):
+            if (self.path!='/ask' or self.headers.get('Host')!=host or
+                self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json'):
+                return self.send_error(403)
+            try:
+                n=int(self.headers.get('Content-Length','0'))
+                if not 1<=n<=4096: raise ValueError()
+                fields=json.loads(self.rfile.read(n))
+                if fields['mode'] not in ['micro','pro','cascade']:raise ValueError()
+                result=request(fields['mode'],fields['text'])
+            except Exception as error:
+                print(type(error).__name__)
+                return self.send_error(502)
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps(result).encode())
+    print('Local only: http://'+host+'/   Stop with Ctrl+C')
+    HTTPServer(('127.0.0.1',8741),Local).serve_forever()
