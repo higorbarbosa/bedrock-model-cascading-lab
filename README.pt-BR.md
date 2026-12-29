@@ -4,11 +4,13 @@
 
 Quando uma equipe escolhe um modelo para uma API de alto volume, uma diferença pequena no custo por requisição ganha peso no fim do mês. Para o cliente, o que pesa é o tempo de espera. Em que situações vale a pena fazer uma segunda chamada?
 
-## O caso de uso
+## Conhecendo a triagem da ParcelMind
 
-A ParcelMind é uma transportadora fictícia. A equipe de atendimento costuma receber uma dúvida por vez. Mas, se alguém pergunta onde está a encomenda e por que a entrega foi cobrada duas vezes, são duas equipes envolvidas. Se o chamado cair só no financeiro, a dúvida sobre a entrega fica sem resposta.
+A ParcelMind é uma transportadora fictícia. A aplicação de triagem lê as mensagens dos clientes e indica quais equipes precisam participar do atendimento.
 
-Vamos comparar o Nova Micro, o Nova Pro e uma cascata que avalia a resposta do Micro antes de decidir se chama o Pro. Acompanhe o chamado 07 com três limiares diferentes e veja qual configuração identifica as duas pendências.
+“Minha encomenda ainda não chegou e vocês me cobraram duas vezes.” Se a triagem mandar esse chamado só para o financeiro, quem vai investigar a entrega?
+
+Vamos comparar o Nova Micro, o Nova Pro e uma cascata que avalia a primeira resposta antes de recorrer ao Pro. Acompanhe o chamado 07 com três limites de aceitação e veja qual configuração identifica os dois problemas.
 
 #### Conhecendo a estrutura do projeto
 
@@ -17,7 +19,9 @@ Vamos comparar o Nova Micro, o Nova Pro e uma cascata que avalia a resposta do M
 ├─ 📄 [`code/worker.py`](code/worker.py) — aplica a cascata<br>
 └─ 📄 [`replay.py`](replay.py) — exibe resultados gravados
 
-☁️ **O que será criado** · `lab.py deploy` — O API Gateway recebe chamados. A Lambda aplica a política do AppConfig e o DynamoDB registra os resultados. A reprodução é local.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py deploy`. O API Gateway recebe chamados. A Lambda aplica a política do AppConfig e o DynamoDB registra os resultados. A reprodução é local.
 
 **30–45 minutos.** Para explorar a [execução salva](sample.json) sem usar a AWS, clone o projeto como no passo 1, execute `python3 replay.py` localmente e abra `replay.html`. Continue no passo 5.
 

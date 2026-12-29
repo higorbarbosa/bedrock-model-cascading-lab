@@ -4,11 +4,13 @@
 
 A team choosing a model for a high-volume API has two budgets to think about. One is the price of inference. The other is how long customers will wait. When is a second model call worth both?
 
-## The use case
+## Meet ParcelMind’s ticket classifier
 
-ParcelMind is a fictional delivery company. Most customers ask one question at a time. But if someone asks where a parcel is and why they were charged twice, two teams need to get involved. Send that ticket to billing alone and half the problem goes unanswered.
+ParcelMind is a fictional delivery company. Its ticket classifier reads customer messages and identifies which teams need to respond.
 
-We’ll compare Nova Micro, Nova Pro and a cascade that checks Micro’s answer before deciding whether to call Pro. Follow ticket 07 through three thresholds and see which policy catches both issues.
+“My package hasn’t arrived, and you charged me twice.” If the classifier sends this ticket only to billing, who will look into the delivery?
+
+We’ll compare Nova Micro, Nova Pro and a cascade that checks Micro’s answer before calling Pro. Follow ticket 07 through three acceptance thresholds to see which setting catches both issues.
 
 #### Explore the project
 
@@ -17,7 +19,9 @@ We’ll compare Nova Micro, Nova Pro and a cascade that checks Micro’s answer 
 ├─ 📄 [`code/worker.py`](code/worker.py) — applies the cascade<br>
 └─ 📄 [`replay.py`](replay.py) — renders recorded results
 
-☁️ **What gets created** · `lab.py deploy` — API Gateway receives tickets. Lambda applies the AppConfig policy and DynamoDB records outcomes. Replay runs locally.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py deploy`. API Gateway receives tickets. Lambda applies the AppConfig policy and DynamoDB records outcomes. Replay runs locally.
 
 **30–45 minutes.** To explore the [recorded run](sample.json) without AWS, clone the repo as in step 1, run `python3 replay.py` locally and open `replay.html`. Continue at step 5.
 
