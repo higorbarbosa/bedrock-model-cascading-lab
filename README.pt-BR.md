@@ -10,6 +10,15 @@ A ParcelMind é uma transportadora fictícia. A equipe de atendimento costuma re
 
 Vamos comparar o Nova Micro, o Nova Pro e uma cascata que avalia a resposta do Micro antes de decidir se chama o Pro. Acompanhe o chamado 07 com três limiares diferentes e veja qual configuração identifica as duas pendências.
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-model-cascading-lab/**<br>
+├─ 📄 [`tickets.tsv`](tickets.tsv) — chamados rotulados<br>
+├─ 📄 [`code/worker.py`](code/worker.py) — aplica a cascata<br>
+└─ 📄 [`replay.py`](replay.py) — exibe resultados gravados
+
+☁️ **O que será criado** · `lab.py deploy` — O API Gateway recebe chamados. A Lambda aplica a política do AppConfig e o DynamoDB registra os resultados. A reprodução é local.
+
 **30–45 minutos.** Para explorar a [execução salva](sample.json) sem usar a AWS, clone o projeto como no passo 1, execute `python3 replay.py` localmente e abra `replay.html`. Continue no passo 5.
 
 ## Inferência em dois estágios com Lambda, AppConfig e Amazon Bedrock
@@ -38,6 +47,12 @@ Abra o CloudShell na barra superior do console. Aguarde o prompt e leia os [cham
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-model-cascading-lab.git
 cd bedrock-model-cascading-lab
+ls -1
+```
+
+Confira se a listagem inclui `tickets.tsv`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 cat tickets.tsv
 ```
 

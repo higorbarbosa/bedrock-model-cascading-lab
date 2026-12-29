@@ -10,6 +10,15 @@ ParcelMind is a fictional delivery company. Most customers ask one question at a
 
 We’ll compare Nova Micro, Nova Pro and a cascade that checks Micro’s answer before deciding whether to call Pro. Follow ticket 07 through three thresholds and see which policy catches both issues.
 
+#### Explore the project
+
+📂 **bedrock-model-cascading-lab/**<br>
+├─ 📄 [`tickets.tsv`](tickets.tsv) — labeled tickets<br>
+├─ 📄 [`code/worker.py`](code/worker.py) — applies the cascade<br>
+└─ 📄 [`replay.py`](replay.py) — renders recorded results
+
+☁️ **What gets created** · `lab.py deploy` — API Gateway receives tickets. Lambda applies the AppConfig policy and DynamoDB records outcomes. Replay runs locally.
+
 **30–45 minutes.** To explore the [recorded run](sample.json) without AWS, clone the repo as in step 1, run `python3 replay.py` locally and open `replay.html`. Continue at step 5.
 
 ## Two-stage inference with Lambda, AppConfig and Amazon Bedrock
@@ -38,6 +47,12 @@ Open CloudShell from the console header. Wait for the prompt and read the [ticke
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-model-cascading-lab.git
 cd bedrock-model-cascading-lab
+ls -1
+```
+
+Check that the listing includes `tickets.tsv`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 cat tickets.tsv
 ```
 
